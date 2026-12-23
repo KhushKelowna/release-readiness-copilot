@@ -34,3 +34,18 @@ export async function getJson<T>(fetch: Fetch, url: string, schema: z.ZodType<T>
   }
   return schema.parse(JSON.parse(await response.text()));
 }
+
+/** Tries again after a network error or a 5xx, so one hiccup doesn't cost a whole source (REQ-EVI-006). */
+export function withRetry(fetch: Fetch, wait: (ms: number) => Promise<void>, tries = 3): Fetch {
+  return async (url, init) => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const response = await fetch(url, init);
+        if (response.status < 500 || attempt === tries) return response;
+      } catch (error) {
+        if (attempt === tries) throw error;
+      }
+      await wait(500 * 2 ** (attempt - 1));
+    }
+  };
+}

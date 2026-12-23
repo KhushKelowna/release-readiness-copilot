@@ -7,8 +7,10 @@
  *   npm run check -- --write            save the evidence to data/evidence.json
  */
 import { mkdir, writeFile } from "node:fs/promises";
+import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { collectEvidence } from "../src/collect/collect.ts";
+import { withRetry } from "../src/collect/http.ts";
 import { decide } from "../src/lib/decide.ts";
 import { exitCode, terminalReport } from "../src/lib/terminal.ts";
 import { EVIDENCE_FILE, loadEvidence, loadPolicy } from "./load.ts";
@@ -16,7 +18,7 @@ import { EVIDENCE_FILE, loadEvidence, loadPolicy } from "./load.ts";
 const { values } = parseArgs({ options: { saved: { type: "boolean" }, gate: { type: "boolean" }, json: { type: "boolean" }, write: { type: "boolean" } } });
 const policy = await loadPolicy();
 const now = new Date();
-const evidence = values.saved ? await loadEvidence() : await collectEvidence({ policy, fetch, now, token: process.env.GITHUB_TOKEN });
+const evidence = values.saved ? await loadEvidence() : await collectEvidence({ policy, fetch: withRetry(fetch, (ms) => sleep(ms)), now, token: process.env.GITHUB_TOKEN });
 if (values.write) {
   await mkdir("data", { recursive: true });
   await writeFile(EVIDENCE_FILE, `${JSON.stringify(evidence, null, 2)}\n`);

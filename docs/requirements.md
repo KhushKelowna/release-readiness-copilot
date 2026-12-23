@@ -39,6 +39,8 @@ Words used below:
 - **REQ-EVI-005:** Change failure rate, open red periods and P1 coverage are computed from the
   scorecard's committed snapshots with the scorecard's own code, pinned in
   `sources/quality-scorecard/`.
+- **REQ-EVI-006:** `npm run check` repeats a request up to twice after a network error or a 5xx
+  answer. A refused request is not repeated.
 
 ## Gates (`REQ-GATE`)
 
