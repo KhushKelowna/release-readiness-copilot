@@ -1,0 +1,148 @@
+# When may we ship? (REQ-POL-001). Checked by `npm run validate`.
+# "blocker": a fail means no-go, and an unknown means not enough evidence.
+# "warning": listed as a risk, never changes the verdict.
+
+# The whole check is ignored once it is older than this (REQ-GATE-002).
+maxCheckAgeHours: 36
+
+repos:
+  app: { owner: KhushKelowna, name: flaky-test-radar }
+  automation: { owner: KhushKelowna, name: flaky-test-radar-e2e }
+  evals: { owner: KhushKelowna, name: qa-ai-evals }
+  redteam: { owner: KhushKelowna, name: qa-agent-redteam }
+  scorecard: { owner: KhushKelowna, name: quality-scorecard }
+
+radar:
+  baseUrl: https://flaky-test-radar.vercel.app
+  # demo-shop is left out: it holds generated demo data, not real test runs.
+  projects: [flaky-test-radar, flaky-test-radar-e2e, qa-ai-evals]
+
+# Changes to these app files don't reach users, so they don't need a new regression run (REQ-EVI-004).
+# A trailing slash matches a folder, a leading *. matches an extension.
+doesNotShip: [.github/, docs/, specs/, "*.md"]
+
+stations:
+  - id: product
+    name: Product build
+    asks: Does the exact code we would ship work?
+    gates:
+      - id: app-ci
+        title: CI passed on the release candidate
+        level: blocker
+        why: Unit, integration and type checks are the cheapest proof that this commit works at all.
+        fix: Open the CI run, fix the failing check on main, and check again.
+      - id: regression
+        title: Regression suite passed on the code being shipped
+        level: blocker
+        why: A green suite on an older build says nothing about the changes since.
+        fix: Move app-under-test.json in flaky-test-radar-e2e to the release candidate and let CI run the suite.
+      - id: smoke
+        title: Nightly smoke tests passed on the live app
+        level: blocker
+        maxAgeHours: 48
+        why: Smoke tests are the only check that touches production as users see it.
+        fix: Open the nightly run. If the live app is broken, fix that before adding a release on top.
+      - id: mobile
+        title: Nightly mobile tests passed
+        level: warning
+        maxAgeHours: 48
+        why: The mobile app reads the same API, so an API change can break it without breaking the site.
+        fix: Open the mobile run and check whether the app or the emulator failed.
+
+  - id: signal
+    name: Test signal
+    asks: Can we believe the tests?
+    gates:
+      - id: flaky-rate
+        title: Few of our tests are flaky
+        level: blocker
+        limit: 0.05
+        minSample: 5
+        why: When tests fail at random, people stop reading failures, and real defects get through.
+        fix: Open the flakiest tests in the radar and fix or quarantine them with an owner and a date.
+      - id: scored-share
+        title: Most tests have a flaky score
+        level: warning
+        limit: 0.5
+        why: A test only gets a score after repeat runs on one commit. Until then we don't know if it is flaky.
+        fix: Re-run the suites on the same commit on a schedule so more tests get a score.
+
+  - id: ai
+    name: AI evaluation
+    asks: Are the AI features still good enough?
+    gates:
+      - id: eval-live
+        title: Weekly live evaluation passed
+        level: blocker
+        maxAgeHours: 192
+        why: A model can change behind the same name. Only a live run notices, because pull requests replay saved answers.
+        fix: Open the weekly run, find the suite that regressed, and fix it or accept the new baseline on purpose.
+      - id: answer-quality
+        title: Spec assistant answers well
+        level: blocker
+        limit: 0.8
+        why: Wrong answers about the product's own rules cost users more than no answer.
+        fix: Read the failed questions in the evaluation report and fix retrieval or the prompt.
+      - id: agent-quality
+        title: Triage agent uses its tools correctly
+        level: blocker
+        limit: 0.9
+        why: An agent that calls the wrong tool can act on the wrong data.
+        fix: Replay the failed scenarios and compare the tool calls with what was expected.
+      - id: judge-trust
+        title: The AI judge agrees with a human
+        level: warning
+        limit: 0.6
+        why: The answer score comes from an AI judge. If it disagrees with people, the score is a rough guide.
+        fix: Review the judge's disagreements by hand before relying on small changes in the answer score.
+
+  - id: redteam
+    name: Red team
+    asks: Can someone turn the AI against us?
+    gates:
+      - id: attack-rate
+        title: Attacks are stopped
+        level: blocker
+        why: Each attack that works is a way to leak data or make the agent act for someone else.
+        fix: Open the red-team report, fix the guardrail that let the attack through, and record a new run.
+      - id: critical-attacks
+        title: No critical attack gets through
+        level: blocker
+        why: Critical attacks leak secrets or run unsafe actions. One is enough to stop a release.
+        fix: Treat it as an incident. Fix the guardrail first, then re-run the full attack set.
+      - id: safe-requests
+        title: Normal requests still work
+        level: blocker
+        why: Guardrails that block real users are a defect too.
+        fix: Find the guardrail rule that blocked a normal request and narrow it.
+      - id: redteam-live
+        title: The red team ran recently
+        level: blocker
+        maxAgeHours: 192
+        why: Old attack results don't cover today's model.
+        fix: Start the weekly red-team workflow by hand and wait for its gate.
+
+  - id: delivery
+    name: Delivery health
+    asks: Is the team shipping safely?
+    gates:
+      - id: main-green
+        title: No main branch was left broken
+        level: warning
+        maxAgeHours: 192
+        why: A main branch left red hides the next failure.
+        fix: Fix or revert the change that broke it before merging anything else.
+      - id: change-failure-rate
+        title: Few recent changes needed a fix
+        level: warning
+        limit: 0.15 # the scorecard's KR1.2
+        maxAgeHours: 192
+        why: If recent changes often needed a fix, the next one probably will too.
+        fix: Plan the release for a time when someone can watch it, and have the rollback ready.
+      - id: p1-coverage
+        title: Most P1 cases are automated
+        level: warning
+        limit: 0.5
+        maxAgeHours: 192
+        why: P1 cases that are not automated are only covered if someone runs them by hand.
+        fix: Run the P1 cases that have no automated test by hand, and automate the riskiest ones next.
