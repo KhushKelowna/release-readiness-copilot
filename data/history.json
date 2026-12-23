@@ -3,10 +3,10 @@
     "date": "2026-12-23",
     "verdict": "no-go",
     "blockers": [
+      "regression",
       "smoke",
-      "flaky-rate",
-      "eval-live"
+      "flaky-rate"
     ],
-    "candidate": "ac0772b"
+    "candidate": "12a717a"
   }
 ]

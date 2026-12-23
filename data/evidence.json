@@ -1,31 +1,60 @@
 {
-  "checkedAt": "2026-12-23T15:17:34.762Z",
+  "checkedAt": "2026-12-23T21:57:37.703Z",
   "facts": {
     "candidate": {
       "collected": true,
-      "at": "2026-12-23T07:27:06.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar/commit/ac0772bd7ab6281a47c2978cf231aae1ed45c413",
+      "at": "2026-12-23T20:17:01.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar/commit/12a717ad63ec776dc76412427bfcfd7348548370",
       "data": {
-        "sha": "ac0772bd7ab6281a47c2978cf231aae1ed45c413",
-        "title": "Merge pull request #17 from KhushKelowna/claude/project-thread-381w0r"
+        "sha": "12a717ad63ec776dc76412427bfcfd7348548370",
+        "title": "Merge pull request #22 from KhushKelowna/claude/project-thread-zjz5el"
       }
     },
     "appCi": {
       "collected": true,
-      "at": "2026-12-23T07:28:18.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar/actions/runs/51276019309",
+      "at": "2026-12-23T20:18:13.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar/actions/runs/51428707175",
       "data": {
         "result": "success"
       }
     },
     "regression": {
       "collected": true,
-      "at": "2026-12-18T21:40:50.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/50354661399",
+      "at": "2026-12-23T20:17:30.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51428427910",
       "data": {
         "result": "success",
         "testedSha": "1071da626b82e0c7b67ab09178cfc8806f94dc2a",
-        "changedSince": []
+        "changedSince": [
+          "action.yml",
+          "scripts/seed-demo.ts",
+          "src/app/dashboard/page.tsx",
+          "src/app/page.tsx",
+          "src/app/tests/[id]/page.tsx",
+          "src/components/label-badge.tsx",
+          "src/components/pass-rate-chart.tsx",
+          "src/lib/default-project.test.ts",
+          "src/lib/default-project.ts",
+          "src/lib/flaky-score.strength.test.ts",
+          "src/lib/parsers/junit.strength.test.ts",
+          "src/lib/parsers/junit.test.ts",
+          "src/lib/parsers/junit.ts",
+          "src/lib/parsers/playwright.strength.test.ts",
+          "src/lib/parsers/playwright.ts",
+          "src/lib/parsers/text.test.ts",
+          "src/lib/parsers/types.strength.test.ts",
+          "src/lib/parsers/types.ts",
+          "src/lib/ranking.strength.test.ts",
+          "src/server/dashboard.ts",
+          "src/server/demo.ts",
+          "src/server/read-api.integration.test.ts",
+          "src/server/read-api.ts",
+          "src/server/runs.integration.test.ts",
+          "src/server/runs.ts",
+          "src/server/upload-request.duration.test.ts",
+          "src/server/upload-request.test.ts",
+          "src/server/upload-request.ts"
+        ]
       }
     },
     "smoke": {
@@ -38,18 +67,18 @@
     },
     "mobile": {
       "collected": true,
-      "at": "2026-12-22T15:30:19.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51093592921",
+      "at": "2026-12-23T15:25:35.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51365795744",
       "data": {
-        "result": "success"
+        "result": "failure"
       }
     },
     "radar": {
       "collected": true,
-      "at": "2026-12-23T15:17:35.213Z",
+      "at": "2026-12-23T21:57:38.772Z",
       "url": "https://flaky-test-radar.vercel.app/dashboard",
       "data": {
-        "tests": 138,
+        "tests": 260,
         "scored": 8,
         "flaky": [
           {
@@ -58,17 +87,15 @@
             "url": "https://flaky-test-radar.vercel.app/tests/cmxtiik3h000k08l3ate1a2xt"
           }
         ],
-        "emptyProjects": [
-          "qa-ai-evals"
-        ]
+        "emptyProjects": []
       }
     },
     "evalLive": {
       "collected": true,
-      "at": "2026-12-20T10:39:09.000Z",
-      "url": "https://github.com/KhushKelowna/qa-ai-evals/actions/runs/50613814153",
+      "at": "2026-12-23T20:34:39.000Z",
+      "url": "https://github.com/KhushKelowna/qa-ai-evals/actions/runs/51430729808",
       "data": {
-        "result": "failure"
+        "result": "success"
       }
     },
     "evals": {
