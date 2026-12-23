@@ -12,14 +12,15 @@ export async function loadPolicy(): Promise<Policy> {
   return policy;
 }
 
-export const EVIDENCE_FILE = "data/evidence.json";
+const DATA_DIR = "data";
+export const EVIDENCE_FILE = `${DATA_DIR}/evidence.json`;
 
-export async function loadEvidence(): Promise<Evidence> {
-  return parseEvidence(JSON.parse(await readFile(EVIDENCE_FILE, "utf8")));
+export async function loadEvidence(dir = DATA_DIR): Promise<Evidence> {
+  return parseEvidence(JSON.parse(await readFile(`${dir}/evidence.json`, "utf8")));
 }
 
-export const BRIEF_FILE = "data/brief.json";
-export const HISTORY_FILE = "data/history.json";
+export const BRIEF_FILE = `${DATA_DIR}/brief.json`;
+export const HISTORY_FILE = `${DATA_DIR}/history.json`;
 
 /** Null when the file does not exist yet. A file that exists has to be valid. */
 async function optional(file: string): Promise<unknown> {
@@ -30,12 +31,12 @@ async function optional(file: string): Promise<unknown> {
   return text === null ? null : JSON.parse(text);
 }
 
-export async function loadBrief(): Promise<StoredBrief | null> {
-  const raw = await optional(BRIEF_FILE);
+export async function loadBrief(dir = DATA_DIR): Promise<StoredBrief | null> {
+  const raw = await optional(`${dir}/brief.json`);
   return raw === null ? null : parseStoredBrief(raw);
 }
 
-export async function loadHistory(): Promise<Day[]> {
-  const raw = await optional(HISTORY_FILE);
+export async function loadHistory(dir = DATA_DIR): Promise<Day[]> {
+  const raw = await optional(`${dir}/history.json`);
   return raw === null ? [] : parseHistory(raw);
 }

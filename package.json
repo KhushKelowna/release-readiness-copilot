@@ -15,11 +15,16 @@
     "validate": "tsx scripts/validate.ts",
     "check": "tsx scripts/check.ts",
     "brief": "tsx scripts/brief.ts",
+    "build": "tsx scripts/build-site.ts",
+    "e2e": "playwright test",
     "sources:sync": "tsx scripts/sync-source.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
     "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
@@ -29,5 +34,8 @@
   "dependencies": {
     "yaml": "2.9.1",
     "zod": "4.6.7"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
   }
 }
