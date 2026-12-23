@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-23T07:41:55.518Z",
+  "facts": {
+    "candidate": {
+      "collected": false,
+      "reason": "api.github.com returned 401 for /repos/KhushKelowna/flaky-test-radar/commits"
+    },
+    "appCi": {
+      "collected": false,
+      "reason": "the release candidate is not known"
+    },
+    "regression": {
+      "collected": false,
+      "reason": "the release candidate is not known"
+    },
+    "smoke": {
+      "collected": false,
+      "reason": "api.github.com returned 401 for /repos/KhushKelowna/flaky-test-radar-e2e/actions/workflows/nightly.yml/runs"
+    },
+    "mobile": {
+      "collected": false,
+      "reason": "api.github.com returned 401 for /repos/KhushKelowna/flaky-test-radar-e2e/actions/workflows/mobile.yml/runs"
+    },
+    "radar": {
+      "collected": true,
+      "at": "2026-12-23T07:41:56.001Z",
+      "url": "https://flaky-test-radar.vercel.app/dashboard",
+      "data": {
+        "tests": 117,
+        "scored": 8,
+        "flaky": [],
+        "emptyProjects": [
+          "qa-ai-evals"
+        ]
+      }
+    },
+    "evalLive": {
+      "collected": false,
+      "reason": "api.github.com returned 401 for /repos/KhushKelowna/qa-ai-evals/actions/workflows/eval-weekly.yml/runs"
+    },
+    "evals": {
+      "collected": false,
+      "reason": "api.github.com returned 401 for /repos/KhushKelowna/qa-ai-evals/commits"
+    },
+    "redteam": {
+      "collected": false,
+      "reason": "api.github.com returned 401 for /repos/KhushKelowna/qa-agent-redteam/commits"
+    },
+    "redteamLive": {
+      "collected": false,
+      "reason": "api.github.com returned 401 for /repos/KhushKelowna/qa-agent-redteam/actions/workflows/redteam-weekly.yml/runs"
+    },
+    "scorecard": {
+      "collected": false,
+      "reason": "api.github.com returned 401 for /repos/KhushKelowna/quality-scorecard/contents/data/snapshots"
+    }
+  }
+}
