@@ -7,7 +7,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { briefFacts, briefFor, checkBrief, SYSTEM_PROMPT, type StoredBrief } from "../src/lib/brief/brief.ts";
-import { checkModelEnv, cleanToken, claudeArgs, parseClaudeOutput, type ClaudeResult } from "../src/lib/brief/claude-cli.ts";
+import { checkModelEnv, cleanToken, claudeArgs, explainFailure, parseClaudeOutput, type ClaudeResult } from "../src/lib/brief/claude-cli.ts";
 import { decide } from "../src/lib/decide.ts";
 import { BRIEF_FILE, loadBrief, loadEvidence, loadPolicy } from "./load.ts";
 
@@ -55,7 +55,7 @@ async function main(): Promise<void> {
   let prompt = `Here are the facts.\n\n${facts}`;
   for (let attempt = 1; attempt <= TRIES; attempt++) {
     const result = await ask(prompt);
-    if (!result.ok) throw new Error(result.message);
+    if (!result.ok) throw new Error(explainFailure(result.message));
     const { brief, problems } = checkBrief(result.text, decision);
     if (brief) {
       const stored: StoredBrief = { createdAt: new Date().toISOString(), modelUsed: result.modelUsed, ...brief, facts };

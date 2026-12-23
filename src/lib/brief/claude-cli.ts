@@ -59,3 +59,9 @@ export function checkModelEnv(env: Readonly<Record<string, string | undefined>>)
 export function cleanToken(token: string): string {
   return token.replace(/\s+/g, "");
 }
+
+/** Says what to do about a refused token, which otherwise reads as a problem with the model. */
+export function explainFailure(message: string): string {
+  if (!/\b401\b|authenticate|bearer token/i.test(message)) return message;
+  return "Claude refused CLAUDE_CODE_OAUTH_TOKEN. Run `claude setup-token`, save the new value as the repository secret, and run this workflow again.";
+}
