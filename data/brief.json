@@ -1,0 +1,33 @@
+{
+  "createdAt": "2026-12-23T07:57:28.101Z",
+  "modelUsed": "claude-sonnet-5-5",
+  "summary": "The weekly live AI evaluation failed on 2026-12-20, and that is the first thing to sort out. Several smaller signals are also weak, so the team has little extra evidence to lean on in the meantime.",
+  "risks": [
+    {
+      "gate": "eval-live",
+      "risk": "The AI may have changed behavior behind the same name, and the saved-answer tests on pull requests would not show it. Users could get worse answers and we would find out from them, not from our checks.",
+      "next": "Open the weekly run, find the suite that regressed, and fix it or accept the new baseline on purpose."
+    },
+    {
+      "gate": "scored-share",
+      "risk": "Only 6.8% of tests (8 of 117) have a flakiness score, against a need of at least 50%, and qa-ai-evals has no results yet. We don't know how many tests give unreliable results, so a pass or fail may not mean much.",
+      "next": "Re-run the suites on the same commit on a schedule so more tests get a score."
+    },
+    {
+      "gate": "judge-trust",
+      "risk": "The AI judge agrees with a human at 0.26, well below the 0.6 we need. The answer score is only a rough guide, so real quality drops could go unnoticed or small changes could look bigger than they are.",
+      "next": "Review the judge's disagreements by hand before relying on small changes in the answer score."
+    },
+    {
+      "gate": "p1-coverage",
+      "risk": "Only 24% of P1 cases (12 of 50) have an automated test, so most of our top-priority cases are checked only if someone runs them by hand. A serious problem in one of them could slip through to users.",
+      "next": "Run the P1 cases that have no automated test by hand, and automate the riskiest ones next."
+    },
+    {
+      "gate": "change-failure-rate",
+      "risk": "We don't know yet how often recent changes needed a fix. The number is final on 2026-12-27, and if it is above 15%, the next change is likely to need a fix too.",
+      "next": "Plan the release for a time when someone can watch it, and have the rollback ready."
+    }
+  ],
+  "facts": "Decision made by the rules: No-go. 1 blocking check failed. 4 smaller risks to know about.\n\nOpen checks:\n- id: eval-live\n  check: Weekly live AI evaluation (AI evaluation)\n  weight: blocks the release\n  result: failed\n  found: Failed on 2026-12-20\n  needed: Passed in the last 8 days\n  why it matters: A model can change behind the same name. Only a live run notices, because pull requests replay saved answers.\n  usual next step: Open the weekly run, find the suite that regressed, and fix it or accept the new baseline on purpose.\n- id: scored-share\n  check: Tests with a flaky score (Test signal)\n  weight: smaller risk, does not block\n  result: failed\n  found: 6.8%: 8 of 117 tests. No results yet for qa-ai-evals\n  needed: At least 50%\n  why it matters: A test only gets a score after repeat runs on one commit. Until then we don't know if it is flaky.\n  usual next step: Re-run the suites on the same commit on a schedule so more tests get a score.\n- id: judge-trust\n  check: AI judge's agreement with a human (AI evaluation)\n  weight: smaller risk, does not block\n  result: failed\n  found: Agreement (kappa) of 0.26\n  needed: Agreement (kappa) of at least 0.6\n  why it matters: The answer score comes from an AI judge. If it disagrees with people, the score is a rough guide.\n  usual next step: Review the judge's disagreements by hand before relying on small changes in the answer score.\n- id: p1-coverage\n  check: P1 cases with an automated test (Delivery health)\n  weight: smaller risk, does not block\n  result: failed\n  found: 24%: 12 of 50 P1 cases\n  needed: At least 50%\n  why it matters: P1 cases that are not automated are only covered if someone runs them by hand.\n  usual next step: Run the P1 cases that have no automated test by hand, and automate the riskiest ones next.\n- id: change-failure-rate\n  check: Changes that needed a fix (Delivery health)\n  weight: smaller risk, does not block\n  result: unknown\n  found: No value yet: final once 7 days have passed after the last deployment, on 2026-12-27\n  needed: At most 15%\n  why it matters: If recent changes often needed a fix, the next one probably will too.\n  usual next step: Plan the release for a time when someone can watch it, and have the rollback ready.\n\nPassed checks:\n- CI on the release candidate\n- Regression suite on the code we would ship\n- Nightly smoke tests on the live app\n- Nightly mobile tests\n- Flaky tests\n- Spec assistant's answers\n- Triage agent's tool use\n- Attacks that get through\n- Critical attacks that get through\n- Normal requests that still work\n- Recent red-team run\n- Main branches left broken"
+}

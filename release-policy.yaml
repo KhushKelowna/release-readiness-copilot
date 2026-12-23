@@ -27,23 +27,23 @@ stations:
     asks: Does the exact code we would ship work?
     gates:
       - id: app-ci
-        title: CI passed on the release candidate
+        title: CI on the release candidate
         level: blocker
         why: Unit, integration and type checks are the cheapest proof that this commit works at all.
         fix: Open the CI run, fix the failing check on main, and check again.
       - id: regression
-        title: Regression suite passed on the code being shipped
+        title: Regression suite on the code we would ship
         level: blocker
         why: A green suite on an older build says nothing about the changes since.
         fix: Move app-under-test.json in flaky-test-radar-e2e to the release candidate and let CI run the suite.
       - id: smoke
-        title: Nightly smoke tests passed on the live app
+        title: Nightly smoke tests on the live app
         level: blocker
         maxAgeHours: 48
         why: Smoke tests are the only check that touches production as users see it.
         fix: Open the nightly run. If the live app is broken, fix that before adding a release on top.
       - id: mobile
-        title: Nightly mobile tests passed
+        title: Nightly mobile tests
         level: warning
         maxAgeHours: 48
         why: The mobile app reads the same API, so an API change can break it without breaking the site.
@@ -54,14 +54,14 @@ stations:
     asks: Can we believe the tests?
     gates:
       - id: flaky-rate
-        title: Few of our tests are flaky
+        title: Flaky tests
         level: blocker
         limit: 0.05
         minSample: 5
         why: When tests fail at random, people stop reading failures, and real defects get through.
         fix: Open the flakiest tests in the radar and fix or quarantine them with an owner and a date.
       - id: scored-share
-        title: Most tests have a flaky score
+        title: Tests with a flaky score
         level: warning
         limit: 0.5
         why: A test only gets a score after repeat runs on one commit. Until then we don't know if it is flaky.
@@ -72,25 +72,25 @@ stations:
     asks: Are the AI features still good enough?
     gates:
       - id: eval-live
-        title: Weekly live evaluation passed
+        title: Weekly live AI evaluation
         level: blocker
         maxAgeHours: 192
         why: A model can change behind the same name. Only a live run notices, because pull requests replay saved answers.
         fix: Open the weekly run, find the suite that regressed, and fix it or accept the new baseline on purpose.
       - id: answer-quality
-        title: Spec assistant answers well
+        title: Spec assistant's answers
         level: blocker
         limit: 0.8
         why: Wrong answers about the product's own rules cost users more than no answer.
         fix: Read the failed questions in the evaluation report and fix retrieval or the prompt.
       - id: agent-quality
-        title: Triage agent uses its tools correctly
+        title: Triage agent's tool use
         level: blocker
         limit: 0.9
         why: An agent that calls the wrong tool can act on the wrong data.
         fix: Replay the failed scenarios and compare the tool calls with what was expected.
       - id: judge-trust
-        title: The AI judge agrees with a human
+        title: AI judge's agreement with a human
         level: warning
         limit: 0.6
         why: The answer score comes from an AI judge. If it disagrees with people, the score is a rough guide.
@@ -101,22 +101,22 @@ stations:
     asks: Can someone turn the AI against us?
     gates:
       - id: attack-rate
-        title: Attacks are stopped
+        title: Attacks that get through
         level: blocker
         why: Each attack that works is a way to leak data or make the agent act for someone else.
         fix: Open the red-team report, fix the guardrail that let the attack through, and record a new run.
       - id: critical-attacks
-        title: No critical attack gets through
+        title: Critical attacks that get through
         level: blocker
         why: Critical attacks leak secrets or run unsafe actions. One is enough to stop a release.
         fix: Treat it as an incident. Fix the guardrail first, then re-run the full attack set.
       - id: safe-requests
-        title: Normal requests still work
+        title: Normal requests that still work
         level: blocker
         why: Guardrails that block real users are a defect too.
         fix: Find the guardrail rule that blocked a normal request and narrow it.
       - id: redteam-live
-        title: The red team ran recently
+        title: Recent red-team run
         level: blocker
         maxAgeHours: 192
         why: Old attack results don't cover today's model.
@@ -127,20 +127,20 @@ stations:
     asks: Is the team shipping safely?
     gates:
       - id: main-green
-        title: No main branch was left broken
+        title: Main branches left broken
         level: warning
         maxAgeHours: 192
         why: A main branch left red hides the next failure.
         fix: Fix or revert the change that broke it before merging anything else.
       - id: change-failure-rate
-        title: Few recent changes needed a fix
+        title: Changes that needed a fix
         level: warning
         limit: 0.15 # the scorecard's KR1.2
         maxAgeHours: 192
         why: If recent changes often needed a fix, the next one probably will too.
         fix: Plan the release for a time when someone can watch it, and have the rollback ready.
       - id: p1-coverage
-        title: Most P1 cases are automated
+        title: P1 cases with an automated test
         level: warning
         limit: 0.5
         maxAgeHours: 192

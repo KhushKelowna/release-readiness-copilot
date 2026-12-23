@@ -95,3 +95,27 @@ Words used below:
 - **REQ-HIS-001:** `npm run check -- --write` records one call per UTC day in `data/history.json`:
   the verdict, the open blockers and the release candidate. The last check of a day wins. The file
   keeps 180 days.
+- **REQ-HIS-002:** The site lists the last 30 days, newest first. A day without a check is shown as
+  a gap with no data.
+
+## Site (`REQ-SITE`)
+
+- **REQ-SITE-001:** `npm run build` writes a static page into `site/` with the verdict, each
+  station's call, the brief, every gate with its evidence link, and the recent days. The answer is
+  readable without JavaScript.
+- **REQ-SITE-002:** The page never relies on colour alone, works with a keyboard and on a phone,
+  has no automatically detectable WCAG 2.2 A or AA problems, and announces a changed answer to
+  screen readers.
+- **REQ-SITE-003:** When the page opens, the rules are applied again with the current time. If the
+  refresh stops running, the page turns to "not enough evidence" by itself.
+- **REQ-SITE-004:** "Check again now" reads every source from the visitor's browser. If that check
+  loses a source the published one had, the published answer stays and the page says why.
+- **REQ-SITE-005:** Every value is escaped before it reaches the page. The page's content security
+  policy allows only its own files and the sources it reads.
+
+## Rehearsals (`REQ-REH`)
+
+- **REQ-REH-001:** A visitor can pick a situation, such as "a critical attack got through", and see
+  what the rules answer. Each situation starts from example data where every gate passes.
+- **REQ-REH-002:** A rehearsal is always labelled as example data, in the page and its title, never
+  shows Claude's brief for the real evidence, and leaves with one click.
