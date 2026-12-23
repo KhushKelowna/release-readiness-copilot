@@ -10,7 +10,7 @@ policy, and has Claude explain the risks.
 ## Source of truth
 
 - `docs/requirements.md` holds this repo's requirements (`REQ-POL`, `REQ-EVI`, `REQ-GATE`,
-  `REQ-VER`, `REQ-CLI`). Update it first when behaviour changes, and reference the IDs in test names, e.g.
+  `REQ-VER`, `REQ-CLI`, `REQ-BRF`, `REQ-HIS`). Update it first when behaviour changes, and reference the IDs in test names, e.g.
   `it("REQ-VER-002: one unknown blocker means not enough evidence, never go")`.
 - `release-policy.yaml` holds the gates, limits and the words shown for each gate.
 - The other repos' rules live in those repos. Never re-define them here. The red team's limits are
@@ -34,11 +34,20 @@ policy, and has Claude explain the risks.
   browser too, and a check must stay at 12 GitHub API requests or fewer.
 - No `any`. Validate all external input (YAML, API responses, model output) with zod at the boundary.
 
+## Models and cost
+
+- The brief calls the Claude Code CLI (`claude -p`) with `CLAUDE_CODE_OAUTH_TOKEN`. Never use
+  `ANTHROPIC_API_KEY` or any paid per-use API, and never pass `--bare`.
+- Never edit `data/brief.json` by hand. It says Claude wrote it, so only Claude's checked answer
+  goes in it.
+
 ## Commands
 
 - `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate`
 - `npm run check` reads the live sources and prints the call (`--saved` uses `data/evidence.json`,
   `--gate` sets the exit code, `--write` saves the evidence).
+- `npm run brief` has Claude explain the saved evidence. Cloud sessions can't run `claude -p`
+  themselves: label the PR `refresh-live` and the Refresh workflow commits the result to its branch.
 - `npm run sources:sync -- <full-sha>` moves the pinned scorecard code.
 - Run lint, typecheck, test and validate before every commit. CI runs them. Never merge with CI red or running.
 

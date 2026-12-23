@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "validate": "tsx scripts/validate.ts",
     "check": "tsx scripts/check.ts",
+    "brief": "tsx scripts/brief.ts",
     "sources:sync": "tsx scripts/sync-source.ts"
   },
   "devDependencies": {
