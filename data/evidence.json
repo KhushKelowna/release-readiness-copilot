@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T07:44:55.961Z",
+  "checkedAt": "2026-12-23T07:45:22.778Z",
   "facts": {
     "candidate": {
       "collected": true,
@@ -46,7 +46,7 @@
     },
     "radar": {
       "collected": true,
-      "at": "2026-12-23T07:44:56.893Z",
+      "at": "2026-12-23T07:45:23.346Z",
       "url": "https://flaky-test-radar.vercel.app/dashboard",
       "data": {
         "tests": 117,
