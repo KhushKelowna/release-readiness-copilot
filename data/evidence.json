@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T07:57:18.956Z",
+  "checkedAt": "2026-12-23T15:17:34.762Z",
   "facts": {
     "candidate": {
       "collected": true,
@@ -30,10 +30,10 @@
     },
     "smoke": {
       "collected": true,
-      "at": "2026-12-22T15:03:07.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51089985745",
+      "at": "2026-12-23T14:58:24.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51361988948",
       "data": {
-        "result": "success"
+        "result": "failure"
       }
     },
     "mobile": {
@@ -46,12 +46,18 @@
     },
     "radar": {
       "collected": true,
-      "at": "2026-12-23T07:57:19.411Z",
+      "at": "2026-12-23T15:17:35.213Z",
       "url": "https://flaky-test-radar.vercel.app/dashboard",
       "data": {
-        "tests": 117,
+        "tests": 138,
         "scored": 8,
-        "flaky": [],
+        "flaky": [
+          {
+            "name": "TC-GEN-001: Dashboard opens without signing in and shows demo projects",
+            "project": "flaky-test-radar-e2e",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmxtiik3h000k08l3ate1a2xt"
+          }
+        ],
         "emptyProjects": [
           "qa-ai-evals"
         ]

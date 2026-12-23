@@ -3,6 +3,8 @@
     "date": "2026-12-23",
     "verdict": "no-go",
     "blockers": [
+      "smoke",
+      "flaky-rate",
       "eval-live"
     ],
     "candidate": "ac0772b"
