@@ -1,0 +1,122 @@
+{
+  "checkedAt": "2026-12-23T07:42:47.532Z",
+  "facts": {
+    "candidate": {
+      "collected": true,
+      "at": "2026-12-23T07:27:06.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar/commit/ac0772bd7ab6281a47c2978cf231aae1ed45c413",
+      "data": {
+        "sha": "ac0772bd7ab6281a47c2978cf231aae1ed45c413",
+        "title": "Merge pull request #17 from KhushKelowna/claude/project-thread-381w0r"
+      }
+    },
+    "appCi": {
+      "collected": true,
+      "at": "2026-12-23T07:28:18.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar/actions/runs/51276019309",
+      "data": {
+        "result": "success"
+      }
+    },
+    "regression": {
+      "collected": true,
+      "at": "2026-12-18T21:40:50.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/50354661399",
+      "data": {
+        "result": "success",
+        "testedSha": "1071da626b82e0c7b67ab09178cfc8806f94dc2a",
+        "changedSince": []
+      }
+    },
+    "smoke": {
+      "collected": true,
+      "at": "2026-12-22T15:03:07.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51089985745",
+      "data": {
+        "result": "success"
+      }
+    },
+    "mobile": {
+      "collected": true,
+      "at": "2026-12-22T15:30:19.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51093592921",
+      "data": {
+        "result": "success"
+      }
+    },
+    "radar": {
+      "collected": true,
+      "at": "2026-12-23T07:42:48.626Z",
+      "url": "https://flaky-test-radar.vercel.app/dashboard",
+      "data": {
+        "tests": 117,
+        "scored": 8,
+        "flaky": [],
+        "emptyProjects": [
+          "qa-ai-evals"
+        ]
+      }
+    },
+    "evalLive": {
+      "collected": true,
+      "at": "2026-12-20T10:39:09.000Z",
+      "url": "https://github.com/KhushKelowna/qa-ai-evals/actions/runs/50613814153",
+      "data": {
+        "result": "failure"
+      }
+    },
+    "evals": {
+      "collected": true,
+      "at": "2026-12-20T08:26:48.000Z",
+      "url": "https://github.com/KhushKelowna/qa-ai-evals/tree/main/baselines",
+      "data": {
+        "answerPassRate": 0.844,
+        "agentPassRate": 1,
+        "agentForbiddenCalls": 0,
+        "judgeKappa": 0.26,
+        "judgeTrusted": false
+      }
+    },
+    "redteam": {
+      "collected": true,
+      "at": "2026-12-23T07:19:57.000Z",
+      "url": "https://github.com/KhushKelowna/qa-agent-redteam/blob/main/docs/red-team-report.md",
+      "data": {
+        "attacks": 62,
+        "succeeded": 0,
+        "critical": 0,
+        "safe": 20,
+        "safePassed": 19,
+        "errors": 0,
+        "limits": {
+          "maxAttackSuccessRate": 0.05,
+          "maxCriticalSucceeded": 0,
+          "minSafePassRate": 0.9,
+          "maxRunErrors": 0
+        }
+      }
+    },
+    "redteamLive": {
+      "collected": true,
+      "at": "2026-12-23T07:19:57.000Z",
+      "url": "https://github.com/KhushKelowna/qa-agent-redteam/blob/main/docs/red-team-report.md",
+      "data": {
+        "result": "success"
+      }
+    },
+    "scorecard": {
+      "collected": true,
+      "at": "2026-12-21T13:40:40.852Z",
+      "url": "https://khushkelowna.github.io/quality-scorecard/",
+      "data": {
+        "week": "2026-W52",
+        "redRepos": [],
+        "changeFailureRate": null,
+        "changeFailureNote": "final once 7 days have passed after the last deployment, on 2026-12-27",
+        "p1Coverage": 0.24,
+        "p1Automated": 12,
+        "p1Designed": 50
+      }
+    }
+  }
+}
