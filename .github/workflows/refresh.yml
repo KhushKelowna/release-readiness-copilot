@@ -1,6 +1,7 @@
 name: Refresh
 
-# Reads every source, saves the evidence and the day's call, and has Claude explain the open checks.
+# Reads every source, saves the evidence and the day's call, has Claude explain the open checks, and
+# publishes the site to GitHub Pages.
 # Uses the owner's plan through CLAUDE_CODE_OAUTH_TOKEN, never an API key (REQ-BRF-001).
 on:
   schedule:
@@ -8,12 +9,14 @@ on:
     - cron: "17 11 * * *"
     - cron: "17 17 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
   # Label a pull request `refresh-live` to try it there. The results are committed to its branch.
   pull_request:
     types: [labeled]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: refresh-${{ github.head_ref || github.ref_name }}
@@ -24,6 +27,8 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.label.name == 'refresh-live'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,3 +63,23 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+      - name: Build the site
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+
+  deploy:
+    needs: refresh
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

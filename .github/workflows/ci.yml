@@ -31,3 +31,20 @@ jobs:
         run: npm test
       - name: Validate the release policy and saved evidence
         run: npm run validate
+      - name: Build the site
+        run: npm run build
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # REQ-SITE-002 to 005: the page in a real browser, with the sources faked.
+      - name: Browser and accessibility tests
+        run: npm run e2e
