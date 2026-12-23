@@ -1,0 +1,11 @@
+{
+  "repo": "KhushKelowna/quality-scorecard",
+  "commit": "af751bd219130c28e7759476c933fb1271bb9f37",
+  "files": [
+    "src/lib/catalog.ts",
+    "src/lib/metrics.ts",
+    "src/lib/problems.ts",
+    "src/lib/snapshot.ts",
+    "src/lib/week.ts"
+  ]
+}
