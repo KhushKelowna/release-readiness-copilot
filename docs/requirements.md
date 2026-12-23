@@ -75,3 +75,23 @@ Words used below:
 - **REQ-CLI-001:** `npm run check` reads every source and prints the verdict, each gate with what
   was measured and required, and the next step for each gate that did not pass. With `--gate` it
   exits 0 on go, 1 on no-go and 2 on not enough evidence, so a pipeline can use it.
+
+## Risk brief (`REQ-BRF`)
+
+- **REQ-BRF-001:** Claude explains the open checks in plain language with one tool-less call to
+  `claude -p`, on the owner's plan through `CLAUDE_CODE_OAUTH_TOKEN`. An API key is refused.
+- **REQ-BRF-002:** Claude gets the decision, each open check and the names of the checks that
+  passed. It gets no text that other people control, such as commit titles or test names. The
+  facts only change when the open checks change.
+- **REQ-BRF-003:** Claude's answer is published only if it covers exactly the open checks, uses only
+  numbers and dates from the facts, is plain text, and never says it is fine to ship when the
+  decision is not go. A rejected answer goes back with the reasons, at most twice.
+- **REQ-BRF-004:** A brief is shown only with the facts it was written from. Otherwise the page
+  shows the reasons and next steps from the policy, and says who wrote what is shown.
+- **REQ-BRF-005:** A missing token, a usage limit or a rejected brief never stops the refresh.
+
+## History (`REQ-HIS`)
+
+- **REQ-HIS-001:** `npm run check -- --write` records one call per UTC day in `data/history.json`:
+  the verdict, the open blockers and the release candidate. The last check of a day wins. The file
+  keeps 180 days.

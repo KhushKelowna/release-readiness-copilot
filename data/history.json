@@ -1,0 +1,10 @@
+[
+  {
+    "date": "2026-12-23",
+    "verdict": "no-go",
+    "blockers": [
+      "eval-live"
+    ],
+    "candidate": "ac0772b"
+  }
+]
