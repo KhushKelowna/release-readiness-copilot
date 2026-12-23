@@ -29,5 +29,5 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
-      - name: Validate the release policy
+      - name: Validate the release policy and saved evidence
         run: npm run validate
