@@ -54,3 +54,8 @@ export function checkModelEnv(env: Readonly<Record<string, string | undefined>>)
   if (!env["CLAUDE_CODE_OAUTH_TOKEN"]) return { ok: false, message: "CLAUDE_CODE_OAUTH_TOKEN is not set, so Claude did not write a brief. The rules write one instead." };
   return { ok: true };
 }
+
+/** A token copied from a terminal can carry a line break where the window wrapped. Tokens never contain spaces. */
+export function cleanToken(token: string): string {
+  return token.replace(/\s+/g, "");
+}

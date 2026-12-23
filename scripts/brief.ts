@@ -7,7 +7,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { briefFacts, briefFor, checkBrief, SYSTEM_PROMPT, type StoredBrief } from "../src/lib/brief/brief.ts";
-import { checkModelEnv, claudeArgs, parseClaudeOutput, type ClaudeResult } from "../src/lib/brief/claude-cli.ts";
+import { checkModelEnv, cleanToken, claudeArgs, parseClaudeOutput, type ClaudeResult } from "../src/lib/brief/claude-cli.ts";
 import { decide } from "../src/lib/decide.ts";
 import { BRIEF_FILE, loadBrief, loadEvidence, loadPolicy } from "./load.ts";
 
@@ -20,7 +20,7 @@ async function ask(prompt: string): Promise<ClaudeResult> {
   const cwd = await mkdtemp(join(tmpdir(), "release-brief-"));
   try {
     const stdout = await new Promise<string>((resolve, reject) => {
-      const child = spawn(process.env.CLAUDE_BIN ?? "claude", claudeArgs({ model: MODEL, systemPrompt: SYSTEM_PROMPT }), { cwd, stdio: ["pipe", "pipe", "inherit"] });
+      const child = spawn(process.env.CLAUDE_BIN ?? "claude", claudeArgs({ model: MODEL, systemPrompt: SYSTEM_PROMPT }), { cwd, env: { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: cleanToken(process.env.CLAUDE_CODE_OAUTH_TOKEN ?? "") }, stdio: ["pipe", "pipe", "inherit"] });
       let out = "";
       const timer = setTimeout(() => child.kill("SIGTERM"), TIMEOUT_MS);
       child.stdout.on("data", (chunk: Buffer) => (out += chunk.toString()));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkModelEnv, claudeArgs, parseClaudeOutput } from "./claude-cli.ts";
+import { checkModelEnv, cleanToken, claudeArgs, parseClaudeOutput } from "./claude-cli.ts";
 
 describe("claudeArgs", () => {
   it("REQ-BRF-001: makes one tool-less call with JSON output and the prompt on stdin", () => {
@@ -32,5 +32,11 @@ describe("checkModelEnv", () => {
     expect(checkModelEnv({ ANTHROPIC_API_KEY: "k", CLAUDE_CODE_OAUTH_TOKEN: "t" }).ok).toBe(false);
     expect(checkModelEnv({})).toEqual({ ok: false, message: "CLAUDE_CODE_OAUTH_TOKEN is not set, so Claude did not write a brief. The rules write one instead." });
     expect(checkModelEnv({ CLAUDE_CODE_OAUTH_TOKEN: "t" })).toEqual({ ok: true });
+  });
+});
+
+describe("cleanToken", () => {
+  it("REQ-BRF-001: removes line breaks and spaces that came along when the token was copied", () => {
+    expect(cleanToken(" abc-\n  def\n")).toBe("abc-def");
   });
 });
