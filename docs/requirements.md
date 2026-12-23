@@ -46,7 +46,8 @@ Words used below:
 - **REQ-GATE-002:** A gate with a maximum age is unknown when its evidence is older than that. When
   the whole check is older than the policy's `maxCheckAgeHours`, every gate is unknown.
 - **REQ-GATE-003:** A workflow run passes only when it succeeded. A run that is still going, was
-  cancelled or was skipped is unknown. Any other result fails.
+  cancelled or was skipped is unknown. Any other result fails. For nightly and weekly workflows the
+  newest finished run counts, so a run in progress does not hide the last result.
 - **REQ-GATE-004:** The regression gate fails when files that ship changed after the tested commit,
   even if the suite passed on the older commit.
 - **REQ-GATE-005:** The flaky rate is flaky tests over scored tests, using the radar's labels. It is
@@ -66,3 +67,9 @@ Words used below:
   and never change the verdict.
 - **REQ-VER-004:** Rules decide the verdict. A language model never does.
 - **REQ-VER-005:** A station's call follows the same three rules over its own gates.
+
+## Command line (`REQ-CLI`)
+
+- **REQ-CLI-001:** `npm run check` reads every source and prints the verdict, each gate with what
+  was measured and required, and the next step for each gate that did not pass. With `--gate` it
+  exits 0 on go, 1 on no-go and 2 on not enough evidence, so a pipeline can use it.
