@@ -24,7 +24,7 @@ pulling together and shows its working. Three choices make it safe to rely on:
 ## What it found on day one
 
 The first real check said **no-go**. The weekly live AI evaluation had failed three days earlier:
-the test designer's answers parsed 80% of the time, down from 95%. Nobody had noticed, because pull
+the test designer's answers parsed 80% of the time, down from 95%. It was easy to miss, because pull
 requests there replay saved answers and stayed green.
 
 ## What it checks
