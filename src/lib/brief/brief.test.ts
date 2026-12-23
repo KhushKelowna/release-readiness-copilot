@@ -27,8 +27,8 @@ describe("briefFacts", () => {
   it("REQ-BRF-002: gives each open check with its result, reason and next step", () => {
     const facts = briefFacts(decision);
     expect(facts).toContain("Decision made by the rules: No-go. 1 blocking check failed.");
-    expect(facts).toContain("- id: eval-live\n  check: Weekly live evaluation passed (AI evaluation)\n  weight: blocks the release\n  result: failed\n  found: Failed on 2026-12-20");
-    expect(facts).toContain("Passed checks:\n- CI passed on the release candidate");
+    expect(facts).toContain("- id: eval-live\n  check: Weekly live AI evaluation (AI evaluation)\n  weight: blocks the release\n  result: failed\n  found: Failed on 2026-12-20");
+    expect(facts).toContain("Passed checks:\n- CI on the release candidate");
   });
 
   it("REQ-BRF-002: stays the same when only the dates of passing checks change", () => {
