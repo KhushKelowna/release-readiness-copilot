@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkModelEnv, cleanToken, claudeArgs, parseClaudeOutput } from "./claude-cli.ts";
+import { checkModelEnv, cleanToken, claudeArgs, explainFailure, parseClaudeOutput } from "./claude-cli.ts";
 
 describe("claudeArgs", () => {
   it("REQ-BRF-001: makes one tool-less call with JSON output and the prompt on stdin", () => {
@@ -38,5 +38,12 @@ describe("checkModelEnv", () => {
 describe("cleanToken", () => {
   it("REQ-BRF-001: removes line breaks and spaces that came along when the token was copied", () => {
     expect(cleanToken(" abc-\n  def\n")).toBe("abc-def");
+  });
+});
+
+describe("explainFailure", () => {
+  it("REQ-BRF-005: says how to fix a refused token, and passes other failures on", () => {
+    expect(explainFailure("Claude returned an error (success): Failed to authenticate. API Error: 401 Invalid bearer token")).toContain("claude setup-token");
+    expect(explainFailure("Claude returned an empty answer")).toBe("Claude returned an empty answer");
   });
 });
