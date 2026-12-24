@@ -1,48 +1,33 @@
 {
-  "createdAt": "2026-12-23T21:57:51.207Z",
+  "createdAt": "2026-12-24T22:00:34.031Z",
   "modelUsed": "claude-sonnet-5-5",
-  "summary": "The code we would ship has not been tested in its current form, and last night's live-app check failed, so we have no clear view of how it behaves for users. Start by finding out why the live smoke test failed, since that may point to a problem already affecting users.",
+  "summary": "The one blocking problem is that the tests fail at random too often, so start by fixing or setting aside the flakiest ones. Most of our test results are also thin, so several other signals should be treated as rough guides.",
   "risks": [
     {
-      "gate": "regression",
-      "risk": "The full test suite passed only on an older build, 1071da6, and 28 files that ship have changed since. We don't know whether those changes broke anything, so problems could reach users unnoticed.",
-      "next": "Move app-under-test.json in flaky-test-radar-e2e to the release candidate and let CI run the suite."
-    },
-    {
-      "gate": "smoke",
-      "risk": "The nightly check on the live app failed on 2026-12-23, and it is the only check that sees the app the way users do. Users may already be hitting a problem, and a release on top could make it harder to find the cause.",
-      "next": "Open the nightly run and, if the live app is broken, fix that before adding a release on top."
-    },
-    {
       "gate": "flaky-rate",
-      "risk": "1 of the 8 tests that have a score (12.5%) fails at random, against a limit of 5%. When tests fail for no reason, people learn to ignore failures, and a real defect could slip through as just another random failure.",
-      "next": "Open the flakiest tests in the radar and fix or quarantine them with an owner and a date."
-    },
-    {
-      "gate": "mobile",
-      "risk": "The nightly mobile tests failed on 2026-12-23. The mobile app uses the same API as the site, so a change could break the app while the site looks fine. We don't yet know if the app or the test setup is at fault.",
-      "next": "Open the mobile run and check whether the app or the emulator failed."
+      "risk": "Of the 8 tests that have a score, 12.5% (1 of 8) fail at random, and we need at most 5%. If people learn to ignore random failures, a real defect could slip through to users unnoticed.",
+      "next": "Open the flakiest tests in the radar and fix or quarantine them, giving each an owner and a date."
     },
     {
       "gate": "scored-share",
-      "risk": "Only 8 of 260 tests (3.1%) have a flaky score, so for most tests we don't know whether they can be trusted. A passing result from an unscored test could be misleading.",
-      "next": "Re-run the suites on the same commit on a schedule so more tests get a score."
+      "risk": "Only 8 of 301 tests (2.7%) have a flaky score, and we need at least 50%. For the rest we simply don't know whether they fail at random, so the flaky rate above could be better or worse than it looks.",
+      "next": "Re-run the test suites on the same commit on a schedule so more tests get a score."
     },
     {
       "gate": "judge-trust",
-      "risk": "The AI judge agrees with a human at only 0.26, against a needed 0.6. The answer score is a rough guide, and small changes in it could mean nothing or hide a real drop in answer quality.",
-      "next": "Review the judge's disagreements by hand before relying on small changes in the answer score."
+      "risk": "The AI judge agrees with a human at only 0.26 (kappa), and we want at least 0.6. The answer score may be misleading, so a small drop or rise in answer quality could go unnoticed or be false alarm.",
+      "next": "Review the judge's disagreements with people by hand before relying on small changes in the answer score."
     },
     {
       "gate": "p1-coverage",
-      "risk": "Only 12 of 50 P1 cases (24%) have an automated test. The rest are covered only if someone runs them by hand, so a break in an important case could go unseen.",
-      "next": "Run the P1 cases that have no automated test by hand, and automate the riskiest ones next."
+      "risk": "Only 12 of 50 P1 cases (24%) have an automated test, and we need at least 50%. The other P1 cases are covered only if someone remembers to run them by hand, so a break in a top-priority area could reach users.",
+      "next": "Run the P1 cases that have no automated test by hand, then automate the riskiest ones next."
     },
     {
       "gate": "change-failure-rate",
-      "risk": "We don't know how often recent changes needed a fix, because the figure is not final until 2026-12-27. If the rate is high, the next change is likely to need a fix too.",
+      "risk": "We don't know yet how often recent changes needed a fix, because the figure is final only on 2026-12-27. If the rate is high, the next change is likely to need a fix too.",
       "next": "Plan the release for a time when someone can watch it, and have the rollback ready."
     }
   ],
-  "facts": "Decision made by the rules: No-go. 3 blocking checks failed. 5 smaller risks to know about.\n\nOpen checks:\n- id: regression\n  check: Regression suite on the code we would ship (Product build)\n  weight: blocks the release\n  result: failed\n  found: Passed on the older build 1071da6. 28 files that ship changed since\n  needed: Passed, with no shipping changes since\n  why it matters: A green suite on an older build says nothing about the changes since.\n  usual next step: Move app-under-test.json in flaky-test-radar-e2e to the release candidate and let CI run the suite.\n- id: smoke\n  check: Nightly smoke tests on the live app (Product build)\n  weight: blocks the release\n  result: failed\n  found: Failed on 2026-12-23\n  needed: Passed in the last 2 days\n  why it matters: Smoke tests are the only check that touches production as users see it.\n  usual next step: Open the nightly run. If the live app is broken, fix that before adding a release on top.\n- id: flaky-rate\n  check: Flaky tests (Test signal)\n  weight: blocks the release\n  result: failed\n  found: 12.5%: 1 of 8 scored tests\n  needed: At most 5%\n  why it matters: When tests fail at random, people stop reading failures, and real defects get through.\n  usual next step: Open the flakiest tests in the radar and fix or quarantine them with an owner and a date.\n- id: mobile\n  check: Nightly mobile tests (Product build)\n  weight: smaller risk, does not block\n  result: failed\n  found: Failed on 2026-12-23\n  needed: Passed in the last 2 days\n  why it matters: The mobile app reads the same API, so an API change can break it without breaking the site.\n  usual next step: Open the mobile run and check whether the app or the emulator failed.\n- id: scored-share\n  check: Tests with a flaky score (Test signal)\n  weight: smaller risk, does not block\n  result: failed\n  found: 3.1%: 8 of 260 tests\n  needed: At least 50%\n  why it matters: A test only gets a score after repeat runs on one commit. Until then we don't know if it is flaky.\n  usual next step: Re-run the suites on the same commit on a schedule so more tests get a score.\n- id: judge-trust\n  check: AI judge's agreement with a human (AI evaluation)\n  weight: smaller risk, does not block\n  result: failed\n  found: Agreement (kappa) of 0.26\n  needed: Agreement (kappa) of at least 0.6\n  why it matters: The answer score comes from an AI judge. If it disagrees with people, the score is a rough guide.\n  usual next step: Review the judge's disagreements by hand before relying on small changes in the answer score.\n- id: p1-coverage\n  check: P1 cases with an automated test (Delivery health)\n  weight: smaller risk, does not block\n  result: failed\n  found: 24%: 12 of 50 P1 cases\n  needed: At least 50%\n  why it matters: P1 cases that are not automated are only covered if someone runs them by hand.\n  usual next step: Run the P1 cases that have no automated test by hand, and automate the riskiest ones next.\n- id: change-failure-rate\n  check: Changes that needed a fix (Delivery health)\n  weight: smaller risk, does not block\n  result: unknown\n  found: No value yet: final once 7 days have passed after the last deployment, on 2026-12-27\n  needed: At most 15%\n  why it matters: If recent changes often needed a fix, the next one probably will too.\n  usual next step: Plan the release for a time when someone can watch it, and have the rollback ready.\n\nPassed checks:\n- CI on the release candidate\n- Weekly live AI evaluation\n- Spec assistant's answers\n- Triage agent's tool use\n- Attacks that get through\n- Critical attacks that get through\n- Normal requests that still work\n- Recent red-team run\n- Main branches left broken"
+  "facts": "Decision made by the rules: No-go. 1 blocking check failed. 4 smaller risks to know about.\n\nOpen checks:\n- id: flaky-rate\n  check: Flaky tests (Test signal)\n  weight: blocks the release\n  result: failed\n  found: 12.5%: 1 of 8 scored tests\n  needed: At most 5%\n  why it matters: When tests fail at random, people stop reading failures, and real defects get through.\n  usual next step: Open the flakiest tests in the radar and fix or quarantine them with an owner and a date.\n- id: scored-share\n  check: Tests with a flaky score (Test signal)\n  weight: smaller risk, does not block\n  result: failed\n  found: 2.7%: 8 of 301 tests\n  needed: At least 50%\n  why it matters: A test only gets a score after repeat runs on one commit. Until then we don't know if it is flaky.\n  usual next step: Re-run the suites on the same commit on a schedule so more tests get a score.\n- id: judge-trust\n  check: AI judge's agreement with a human (AI evaluation)\n  weight: smaller risk, does not block\n  result: failed\n  found: Agreement (kappa) of 0.26\n  needed: Agreement (kappa) of at least 0.6\n  why it matters: The answer score comes from an AI judge. If it disagrees with people, the score is a rough guide.\n  usual next step: Review the judge's disagreements by hand before relying on small changes in the answer score.\n- id: p1-coverage\n  check: P1 cases with an automated test (Delivery health)\n  weight: smaller risk, does not block\n  result: failed\n  found: 24%: 12 of 50 P1 cases\n  needed: At least 50%\n  why it matters: P1 cases that are not automated are only covered if someone runs them by hand.\n  usual next step: Run the P1 cases that have no automated test by hand, and automate the riskiest ones next.\n- id: change-failure-rate\n  check: Changes that needed a fix (Delivery health)\n  weight: smaller risk, does not block\n  result: unknown\n  found: No value yet: final once 7 days have passed after the last deployment, on 2026-12-27\n  needed: At most 15%\n  why it matters: If recent changes often needed a fix, the next one probably will too.\n  usual next step: Plan the release for a time when someone can watch it, and have the rollback ready.\n\nPassed checks:\n- CI on the release candidate\n- Regression suite on the code we would ship\n- Nightly smoke tests on the live app\n- Nightly mobile tests\n- Weekly live AI evaluation\n- Spec assistant's answers\n- Triage agent's tool use\n- Attacks that get through\n- Critical attacks that get through\n- Normal requests that still work\n- Recent red-team run\n- Main branches left broken"
 }
