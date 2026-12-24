@@ -8,5 +8,13 @@
       "flaky-rate"
     ],
     "candidate": "12a717a"
+  },
+  {
+    "date": "2026-12-24",
+    "verdict": "no-go",
+    "blockers": [
+      "flaky-rate"
+    ],
+    "candidate": "4dac48f"
   }
 ]

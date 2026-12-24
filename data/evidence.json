@@ -1,84 +1,55 @@
 {
-  "checkedAt": "2026-12-23T21:57:37.703Z",
+  "checkedAt": "2026-12-24T17:43:34.192Z",
   "facts": {
     "candidate": {
       "collected": true,
-      "at": "2026-12-23T20:17:01.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar/commit/12a717ad63ec776dc76412427bfcfd7348548370",
+      "at": "2026-12-24T01:51:40.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar/commit/4dac48f753bd667717be87526fe21719fbbb28f7",
       "data": {
-        "sha": "12a717ad63ec776dc76412427bfcfd7348548370",
-        "title": "Merge pull request #22 from KhushKelowna/claude/project-thread-zjz5el"
+        "sha": "4dac48f753bd667717be87526fe21719fbbb28f7",
+        "title": "Merge pull request #23 from KhushKelowna/claude/project-thread-7nq8fx"
       }
     },
     "appCi": {
       "collected": true,
-      "at": "2026-12-23T20:18:13.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar/actions/runs/51428707175",
+      "at": "2026-12-24T01:52:41.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar/actions/runs/51486198816",
       "data": {
         "result": "success"
       }
     },
     "regression": {
       "collected": true,
-      "at": "2026-12-23T20:17:30.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51428427910",
+      "at": "2026-12-24T16:15:53.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51622379989",
       "data": {
         "result": "success",
-        "testedSha": "1071da626b82e0c7b67ab09178cfc8806f94dc2a",
-        "changedSince": [
-          "action.yml",
-          "scripts/seed-demo.ts",
-          "src/app/dashboard/page.tsx",
-          "src/app/page.tsx",
-          "src/app/tests/[id]/page.tsx",
-          "src/components/label-badge.tsx",
-          "src/components/pass-rate-chart.tsx",
-          "src/lib/default-project.test.ts",
-          "src/lib/default-project.ts",
-          "src/lib/flaky-score.strength.test.ts",
-          "src/lib/parsers/junit.strength.test.ts",
-          "src/lib/parsers/junit.test.ts",
-          "src/lib/parsers/junit.ts",
-          "src/lib/parsers/playwright.strength.test.ts",
-          "src/lib/parsers/playwright.ts",
-          "src/lib/parsers/text.test.ts",
-          "src/lib/parsers/types.strength.test.ts",
-          "src/lib/parsers/types.ts",
-          "src/lib/ranking.strength.test.ts",
-          "src/server/dashboard.ts",
-          "src/server/demo.ts",
-          "src/server/read-api.integration.test.ts",
-          "src/server/read-api.ts",
-          "src/server/runs.integration.test.ts",
-          "src/server/runs.ts",
-          "src/server/upload-request.duration.test.ts",
-          "src/server/upload-request.test.ts",
-          "src/server/upload-request.ts"
-        ]
+        "testedSha": "832dd5c86b4806f3be45697356b04271cbf623ff",
+        "changedSince": []
       }
     },
     "smoke": {
       "collected": true,
-      "at": "2026-12-23T14:58:24.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51361988948",
+      "at": "2026-12-24T14:54:02.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51608894196",
       "data": {
-        "result": "failure"
+        "result": "success"
       }
     },
     "mobile": {
       "collected": true,
-      "at": "2026-12-23T15:25:35.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51365795744",
+      "at": "2026-12-24T15:17:37.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51611247700",
       "data": {
-        "result": "failure"
+        "result": "success"
       }
     },
     "radar": {
       "collected": true,
-      "at": "2026-12-23T21:57:38.772Z",
+      "at": "2026-12-24T17:43:35.234Z",
       "url": "https://flaky-test-radar.vercel.app/dashboard",
       "data": {
-        "tests": 260,
+        "tests": 301,
         "scored": 8,
         "flaky": [
           {
