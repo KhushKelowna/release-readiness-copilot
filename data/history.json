@@ -32,5 +32,15 @@
       "flaky-rate"
     ],
     "candidate": "4dac48f"
+  },
+  {
+    "date": "2026-12-27",
+    "verdict": "no-go",
+    "blockers": [
+      "flaky-rate",
+      "eval-live",
+      "redteam-live"
+    ],
+    "candidate": "4dac48f"
   }
 ]

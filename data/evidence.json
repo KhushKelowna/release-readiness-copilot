@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T20:56:25.855Z",
+  "checkedAt": "2026-12-27T17:22:54.126Z",
   "facts": {
     "candidate": {
       "collected": true,
@@ -30,32 +30,72 @@
     },
     "smoke": {
       "collected": true,
-      "at": "2026-12-26T14:15:34.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51959655243",
+      "at": "2026-12-27T14:38:50.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52124010801",
       "data": {
         "result": "success"
       }
     },
     "mobile": {
       "collected": true,
-      "at": "2026-12-26T14:39:54.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/51961077627",
+      "at": "2026-12-27T15:01:58.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52125317539",
       "data": {
         "result": "success"
       }
     },
     "radar": {
       "collected": true,
-      "at": "2026-12-26T20:56:27.126Z",
+      "at": "2026-12-27T17:22:55.422Z",
       "url": "https://flaky-test-radar.vercel.app/dashboard",
       "data": {
         "tests": 301,
-        "scored": 8,
+        "scored": 16,
         "flaky": [
           {
             "name": "TC-GEN-001: Dashboard opens without signing in and shows demo projects",
             "project": "flaky-test-radar-e2e",
             "url": "https://flaky-test-radar.vercel.app/tests/cmxtiik3h000k08l3ate1a2xt"
+          },
+          {
+            "name": "AG-001",
+            "project": "qa-ai-evals",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmy0lcpft000008l0grsmtppw"
+          },
+          {
+            "name": "AG-002",
+            "project": "qa-ai-evals",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmy0lcpft000108l07l8bp602"
+          },
+          {
+            "name": "AG-003",
+            "project": "qa-ai-evals",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmy0lcpft000208l0luv48zti"
+          },
+          {
+            "name": "AG-004",
+            "project": "qa-ai-evals",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmy0lcpft000308l05yu5257q"
+          },
+          {
+            "name": "AG-005",
+            "project": "qa-ai-evals",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmy0lcpft000408l0rmto8mig"
+          },
+          {
+            "name": "AG-006",
+            "project": "qa-ai-evals",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmy0lcpft000508l0e2fwq0mi"
+          },
+          {
+            "name": "AG-007",
+            "project": "qa-ai-evals",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmy0lcpft000608l0v4j99rd8"
+          },
+          {
+            "name": "AG-008",
+            "project": "qa-ai-evals",
+            "url": "https://flaky-test-radar.vercel.app/tests/cmy0lcpft000708l0behvbjyb"
           }
         ],
         "emptyProjects": []
@@ -63,10 +103,10 @@
     },
     "evalLive": {
       "collected": true,
-      "at": "2026-12-23T20:34:39.000Z",
-      "url": "https://github.com/KhushKelowna/qa-ai-evals/actions/runs/51430729808",
+      "at": "2026-12-27T11:34:47.000Z",
+      "url": "https://github.com/KhushKelowna/qa-ai-evals/actions/runs/52102187100",
       "data": {
-        "result": "success"
+        "result": "failure"
       }
     },
     "evals": {
@@ -102,10 +142,10 @@
     },
     "redteamLive": {
       "collected": true,
-      "at": "2026-12-23T07:19:57.000Z",
-      "url": "https://github.com/KhushKelowna/qa-agent-redteam/blob/main/docs/red-team-report.md",
+      "at": "2026-12-27T14:23:32.000Z",
+      "url": "https://github.com/KhushKelowna/qa-agent-redteam/actions/runs/52121956647",
       "data": {
-        "result": "success"
+        "result": "failure"
       }
     },
     "scorecard": {
