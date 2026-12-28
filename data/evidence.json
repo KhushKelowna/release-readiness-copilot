@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T21:28:09.048Z",
+  "checkedAt": "2026-12-28T21:29:30.071Z",
   "facts": {
     "candidate": {
       "collected": true,
@@ -30,23 +30,23 @@
     },
     "smoke": {
       "collected": true,
-      "at": "2026-12-27T14:38:50.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52124010801",
+      "at": "2026-12-28T17:54:09.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52352050924",
       "data": {
         "result": "success"
       }
     },
     "mobile": {
       "collected": true,
-      "at": "2026-12-27T15:01:58.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52125317539",
+      "at": "2026-12-28T18:24:39.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52355404567",
       "data": {
         "result": "success"
       }
     },
     "radar": {
       "collected": true,
-      "at": "2026-12-27T21:28:10.249Z",
+      "at": "2026-12-28T21:29:31.323Z",
       "url": "https://flaky-test-radar.vercel.app/dashboard",
       "data": {
         "tests": 301,
@@ -150,16 +150,15 @@
     },
     "scorecard": {
       "collected": true,
-      "at": "2026-12-21T13:40:40.852Z",
+      "at": "2026-12-28T14:57:15.693Z",
       "url": "https://khushkelowna.github.io/quality-scorecard/",
       "data": {
-        "week": "2026-W52",
+        "week": "2026-W53",
         "redRepos": [],
-        "changeFailureRate": null,
-        "changeFailureNote": "final once 7 days have passed after the last deployment, on 2026-12-27",
-        "p1Coverage": 0.24,
-        "p1Automated": 12,
-        "p1Designed": 50
+        "changeFailureRate": 0.19642857142857142,
+        "p1Coverage": 0.3442622950819672,
+        "p1Automated": 21,
+        "p1Designed": 61
       }
     }
   }
