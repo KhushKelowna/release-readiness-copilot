@@ -1,19 +1,19 @@
 {
-  "checkedAt": "2026-12-29T22:44:16.099Z",
+  "checkedAt": "2026-12-30T18:27:18.985Z",
   "facts": {
     "candidate": {
       "collected": true,
-      "at": "2026-12-24T01:51:40.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar/commit/4dac48f753bd667717be87526fe21719fbbb28f7",
+      "at": "2026-12-30T16:43:12.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar/commit/51bb69d699badd54ac21ab9977b847528ccf86cd",
       "data": {
-        "sha": "4dac48f753bd667717be87526fe21719fbbb28f7",
-        "title": "Merge pull request #23 from KhushKelowna/claude/project-thread-7nq8fx"
+        "sha": "51bb69d699badd54ac21ab9977b847528ccf86cd",
+        "title": "Merge pull request #24 from KhushKelowna/claude/project-thread-a4apxu"
       }
     },
     "appCi": {
       "collected": true,
-      "at": "2026-12-24T01:52:41.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar/actions/runs/51486198816",
+      "at": "2026-12-30T16:44:24.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar/actions/runs/52794475594",
       "data": {
         "result": "success"
       }
@@ -25,28 +25,33 @@
       "data": {
         "result": "success",
         "testedSha": "832dd5c86b4806f3be45697356b04271cbf623ff",
-        "changedSince": []
+        "changedSince": [
+          "mobile/src/hooks/use-cached.test.tsx",
+          "mobile/src/hooks/use-cached.ts",
+          "mobile/src/lib/api.test.ts",
+          "mobile/src/lib/api.ts"
+        ]
       }
     },
     "smoke": {
       "collected": true,
-      "at": "2026-12-29T15:50:33.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52556586017",
+      "at": "2026-12-30T15:16:04.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52778485093",
       "data": {
         "result": "success"
       }
     },
     "mobile": {
       "collected": true,
-      "at": "2026-12-29T16:11:57.000Z",
-      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52558065733",
+      "at": "2026-12-30T15:48:42.000Z",
+      "url": "https://github.com/KhushKelowna/flaky-test-radar-e2e/actions/runs/52782013137",
       "data": {
         "result": "success"
       }
     },
     "radar": {
       "collected": true,
-      "at": "2026-12-29T22:44:17.405Z",
+      "at": "2026-12-30T18:27:20.191Z",
       "url": "https://flaky-test-radar.vercel.app/dashboard",
       "data": {
         "tests": 301,

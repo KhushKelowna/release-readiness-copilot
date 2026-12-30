@@ -62,5 +62,16 @@
       "redteam-live"
     ],
     "candidate": "4dac48f"
+  },
+  {
+    "date": "2026-12-30",
+    "verdict": "no-go",
+    "blockers": [
+      "regression",
+      "flaky-rate",
+      "eval-live",
+      "redteam-live"
+    ],
+    "candidate": "51bb69d"
   }
 ]
